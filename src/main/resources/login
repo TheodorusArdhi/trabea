@@ -1,0 +1,24 @@
+eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJtdWguZGFuaXNAdHJhYmVhLmNvLmlkIiwiaXNzIjoidHJhYmVhLWFwcCIsImlhdCI6MTc5Mzc3Njk5MiwiZXhwIjoxNzkzODYzMzkyLCJyb2xlIjoiTUFOQUdFUiJ9.z_XwswRU_gEZY4bS3fXiZarB5BX6Ch5RT8xiPDkdzO6lEu7qWhKTSAp6udeDSPYZ
+MANAGER
+{
+  "workEmail": "muh.danis@trabea.co.id",
+  "password": "indocyber",
+  "roleName": "MANAGER"
+}
+
+
+eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhbGRpLmRhbmlzQHRyYWJlYS5jby5pZCIsImlzcyI6InRyYWJlYS1hcHAiLCJpYXQiOjE3OTM3NzcxOTMsImV4cCI6MTc5Mzg2MzU5Mywicm9sZSI6IkFETUlOSVNUUkFUT1IifQ.qXNu2m9nBOrc8zDr1hc5u5AuFZchKxid8JU0QuIuSdezIV4uYrnX2R7ahNhcfb9N
+ADMINISTRATOR
+{
+  "workEmail": "aldi.danis@trabea.co.id",
+  "password": "indocyber",
+  "roleName": "ADMINISTRATOR"
+}
+
+eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJwYXRyYS50b2JpYXNAdHJhYmVhLmNvLmlkIiwiaXNzIjoidHJhYmVhLWFwcCIsImlhdCI6MTc5Mzc3NzIzNSwiZXhwIjoxNzkzODYzNjM1LCJyb2xlIjoiUEFSVFRJTUVSIn0.A8SpcSH5ytaDTMvkkps78pSaexG8TAd87kvxSccAOSoR79nhyyX__Ta9VcbXUKwp
+PART TIMER
+{
+  "workEmail": "patra.tobias@trabea.co.id",
+  "password": "indocyber",
+  "roleName": "PARTTIMER"
+}

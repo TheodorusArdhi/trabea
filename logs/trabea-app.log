@@ -1,0 +1,168 @@
+2026-11-13T09:38:43.461+07:00  INFO 4804 --- [trabea] [main] com.xacc.trabea.TrabeaApplication        : Starting TrabeaApplication using Java 25.0.4.1 with PID 4804 (C:\MyData\Java\spring boot\myLatihan\Final Exam - Project Trabea\trabea\target\classes started by 2096 in C:\MyData\Java\spring boot\myLatihan\Final Exam - Project Trabea\trabea)
+2026-11-13T09:38:43.467+07:00 DEBUG 4804 --- [trabea] [main] com.xacc.trabea.TrabeaApplication        : Running with Spring Boot v4.1.2, Spring v7.0.10
+2026-11-13T09:38:43.467+07:00  INFO 4804 --- [trabea] [main] com.xacc.trabea.TrabeaApplication        : No active profile set, falling back to 1 default profile: "default"
+2026-11-13T09:38:44.579+07:00  INFO 4804 --- [trabea] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-13T09:38:44.639+07:00  INFO 4804 --- [trabea] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 52 ms. Found 6 JPA repository interfaces.
+2026-11-13T09:38:45.170+07:00  INFO 4804 --- [trabea] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-11-13T09:38:45.194+07:00  INFO 4804 --- [trabea] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-13T09:38:45.195+07:00  INFO 4804 --- [trabea] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-13T09:38:45.243+07:00  INFO 4804 --- [trabea] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1740 ms
+2026-11-13T09:38:45.361+07:00  INFO 4804 --- [trabea] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-13T09:38:45.426+07:00  INFO 4804 --- [trabea] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.13.Final
+2026-11-13T09:38:45.781+07:00  INFO 4804 --- [trabea] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-13T09:38:45.826+07:00  INFO 4804 --- [trabea] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-13T09:38:46.808+07:00  INFO 4804 --- [trabea] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@620572db
+2026-11-13T09:38:46.809+07:00  INFO 4804 --- [trabea] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-13T09:38:46.845+07:00  WARN 4804 --- [trabea] [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-13T09:38:46.865+07:00  INFO 4804 --- [trabea] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/trabea]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 16.9
+	Default catalog/schema: trabea/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-13T09:38:47.766+07:00  INFO 4804 --- [trabea] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-13T09:38:47.845+07:00  INFO 4804 --- [trabea] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-13T09:38:47.905+07:00  INFO 4804 --- [trabea] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-13T09:38:48.051+07:00 DEBUG 4804 --- [trabea] [main] c.xacc.trabea.Auth.jwt.JwtRequestFilter  : Filter 'jwtRequestFilter' configured for use
+2026-11-13T09:38:49.324+07:00  WARN 4804 --- [trabea] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-13T09:38:49.401+07:00  INFO 4804 --- [trabea] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name authUserDetailsService
+2026-11-13T09:38:50.094+07:00  INFO 4804 --- [trabea] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-11-13T09:38:50.101+07:00  INFO 4804 --- [trabea] [main] com.xacc.trabea.TrabeaApplication        : Started TrabeaApplication in 7.168 seconds (process running for 8.272)
+2026-11-13T09:38:50.104+07:00  WARN 4804 --- [trabea] [main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-13T09:38:50.104+07:00  WARN 4804 --- [trabea] [main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-11-13T09:44:02.785+07:00  INFO 4804 --- [trabea] [http-nio-8080-exec-3] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-13T09:44:02.791+07:00  INFO 4804 --- [trabea] [http-nio-8080-exec-3] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-13T09:44:02.822+07:00  INFO 4804 --- [trabea] [http-nio-8080-exec-3] o.s.web.servlet.DispatcherServlet        : Completed initialization in 30 ms
+2026-11-13T09:44:03.972+07:00  INFO 4804 --- [trabea] [http-nio-8080-exec-5] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 610 ms
+2026-11-13T09:45:05.762+07:00 DEBUG 4804 --- [trabea] [http-nio-8080-exec-8] com.xacc.trabea.Auth.AuthService         : Memproses permintaan login untuk email: aldi.danis@trabea.co.id dengan roleId: 1
+2026-11-13T09:45:05.813+07:00 TRACE 4804 --- [trabea] [http-nio-8080-exec-8] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [aldi.danis@trabea.co.id]
+2026-11-13T09:45:06.131+07:00  INFO 4804 --- [trabea] [http-nio-8080-exec-8] com.xacc.trabea.Auth.AuthService         : Login berhasil: Token JWT diterbitkan untuk 'aldi.danis@trabea.co.id' sebagai 'Administrator'
+2026-11-13T09:45:33.386+07:00 DEBUG 4804 --- [trabea] [http-nio-8080-exec-10] c.x.t.A.u.AuthUserDetailsService         : Memuat UserDetails untuk username: aldi.danis@trabea.co.id dengan activeRole: Administrator
+2026-11-13T09:45:33.386+07:00 TRACE 4804 --- [trabea] [http-nio-8080-exec-10] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [aldi.danis@trabea.co.id]
+2026-11-13T09:45:33.394+07:00 DEBUG 4804 --- [trabea] [http-nio-8080-exec-10] c.xacc.trabea.Auth.jwt.JwtRequestFilter  : User 'aldi.danis@trabea.co.id' authenticated successfully with active role 'Administrator'
+2026-11-13T09:45:33.396+07:00  INFO 4804 --- [trabea] [http-nio-8080-exec-10] com.xacc.trabea.Role.RoleService         : [CACHE MISS - rolesCache] Mengambil daftar role dari database PostgreSQL...
+2026-11-13T09:46:41.874+07:00 DEBUG 4804 --- [trabea] [http-nio-8080-exec-9] c.x.t.A.u.AuthUserDetailsService         : Memuat UserDetails untuk username: aldi.danis@trabea.co.id dengan activeRole: Administrator
+2026-11-13T09:46:41.879+07:00 TRACE 4804 --- [trabea] [http-nio-8080-exec-9] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [aldi.danis@trabea.co.id]
+2026-11-13T09:46:41.885+07:00 DEBUG 4804 --- [trabea] [http-nio-8080-exec-9] c.xacc.trabea.Auth.jwt.JwtRequestFilter  : User 'aldi.danis@trabea.co.id' authenticated successfully with active role 'Administrator'
+2026-11-13T09:46:41.885+07:00  INFO 4804 --- [trabea] [http-nio-8080-exec-9] com.xacc.trabea.Role.RoleService         : [CACHE MISS - rolesCache] Mengambil daftar role dari database PostgreSQL...
+2026-11-13T09:55:19.331+07:00  INFO 4804 --- [trabea] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-13T09:55:19.345+07:00  INFO 4804 --- [trabea] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-13T09:55:19.357+07:00  INFO 4804 --- [trabea] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-13T09:55:19.389+07:00  INFO 4804 --- [trabea] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-13T09:55:19.396+07:00  INFO 4804 --- [trabea] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-11-13T09:55:23.378+07:00  INFO 5236 --- [trabea] [main] com.xacc.trabea.TrabeaApplication        : Starting TrabeaApplication using Java 25.0.4.1 with PID 5236 (C:\MyData\Java\spring boot\myLatihan\Final Exam - Project Trabea\trabea\target\classes started by 2096 in C:\MyData\Java\spring boot\myLatihan\Final Exam - Project Trabea\trabea)
+2026-11-13T09:55:23.380+07:00 DEBUG 5236 --- [trabea] [main] com.xacc.trabea.TrabeaApplication        : Running with Spring Boot v4.1.2, Spring v7.0.10
+2026-11-13T09:55:23.381+07:00  INFO 5236 --- [trabea] [main] com.xacc.trabea.TrabeaApplication        : No active profile set, falling back to 1 default profile: "default"
+2026-11-13T09:55:24.109+07:00  INFO 5236 --- [trabea] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-13T09:55:24.158+07:00  INFO 5236 --- [trabea] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 42 ms. Found 6 JPA repository interfaces.
+2026-11-13T09:55:24.670+07:00  INFO 5236 --- [trabea] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-11-13T09:55:24.683+07:00  INFO 5236 --- [trabea] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-13T09:55:24.684+07:00  INFO 5236 --- [trabea] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-13T09:55:24.738+07:00  INFO 5236 --- [trabea] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1324 ms
+2026-11-13T09:55:24.885+07:00  INFO 5236 --- [trabea] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-13T09:55:24.945+07:00  INFO 5236 --- [trabea] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.13.Final
+2026-11-13T09:55:25.292+07:00  INFO 5236 --- [trabea] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-13T09:55:25.322+07:00  INFO 5236 --- [trabea] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-13T09:55:25.436+07:00  INFO 5236 --- [trabea] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6294e4a6
+2026-11-13T09:55:25.437+07:00  INFO 5236 --- [trabea] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-13T09:55:25.464+07:00  WARN 5236 --- [trabea] [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-11-13T09:55:25.481+07:00  INFO 5236 --- [trabea] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/trabea]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 16.9
+	Default catalog/schema: trabea/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-13T09:55:26.396+07:00  INFO 5236 --- [trabea] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-13T09:55:26.455+07:00  INFO 5236 --- [trabea] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-13T09:55:26.506+07:00  INFO 5236 --- [trabea] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-13T09:55:26.651+07:00 DEBUG 5236 --- [trabea] [main] c.xacc.trabea.Auth.jwt.JwtRequestFilter  : Filter 'jwtRequestFilter' configured for use
+2026-11-13T09:55:27.878+07:00  WARN 5236 --- [trabea] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-13T09:55:27.961+07:00  INFO 5236 --- [trabea] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name authUserDetailsService
+2026-11-13T09:55:28.489+07:00  INFO 5236 --- [trabea] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-11-13T09:55:28.493+07:00  INFO 5236 --- [trabea] [main] com.xacc.trabea.TrabeaApplication        : Started TrabeaApplication in 5.509 seconds (process running for 6.0)
+2026-11-13T09:55:28.495+07:00  WARN 5236 --- [trabea] [main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-13T09:55:28.495+07:00  WARN 5236 --- [trabea] [main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-11-13T09:55:33.715+07:00  INFO 5236 --- [trabea] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-13T09:55:33.715+07:00  INFO 5236 --- [trabea] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-13T09:55:33.715+07:00  INFO 5236 --- [trabea] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-11-13T09:55:34.581+07:00  INFO 5236 --- [trabea] [http-nio-8080-exec-4] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 626 ms
+2026-11-13T09:55:43.115+07:00 ERROR 5236 --- [trabea] [http-nio-8080-exec-2] c.xacc.trabea.Auth.jwt.JwtRequestFilter  : JWT authentication failed: JWT signature does not match locally computed signature. JWT validity cannot be asserted and should not be trusted.
+2026-11-13T09:55:43.115+07:00  WARN 5236 --- [trabea] [http-nio-8080-exec-2] c.x.t.e.A.AuthJwtFailureHandler          : Autentikasi JWT gagal (401) pada URI [/api/v1/auth/roles]: Invalid or expired JWT token
+2026-11-13T09:55:50.257+07:00 ERROR 5236 --- [trabea] [http-nio-8080-exec-3] c.xacc.trabea.Auth.jwt.JwtRequestFilter  : JWT authentication failed: JWT signature does not match locally computed signature. JWT validity cannot be asserted and should not be trusted.
+2026-11-13T09:55:50.257+07:00  WARN 5236 --- [trabea] [http-nio-8080-exec-3] c.x.t.e.A.AuthJwtFailureHandler          : Autentikasi JWT gagal (401) pada URI [/api/v1/auth/roles]: Invalid or expired JWT token
+2026-11-13T09:56:27.346+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-5] com.xacc.trabea.Auth.AuthService         : Memproses permintaan login untuk email: aldi.danis@trabea.co.id dengan roleId: 1
+2026-11-13T09:56:27.381+07:00 TRACE 5236 --- [trabea] [http-nio-8080-exec-5] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [aldi.danis@trabea.co.id]
+2026-11-13T09:56:27.534+07:00  INFO 5236 --- [trabea] [http-nio-8080-exec-5] com.xacc.trabea.Auth.AuthService         : Login berhasil: Token JWT diterbitkan untuk 'aldi.danis@trabea.co.id' sebagai 'Administrator'
+2026-11-13T09:56:47.152+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-10] c.x.t.A.u.AuthUserDetailsService         : Memuat UserDetails untuk username: aldi.danis@trabea.co.id dengan activeRole: Administrator
+2026-11-13T09:56:47.152+07:00 TRACE 5236 --- [trabea] [http-nio-8080-exec-10] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [aldi.danis@trabea.co.id]
+2026-11-13T09:56:47.164+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-10] c.xacc.trabea.Auth.jwt.JwtRequestFilter  : User 'aldi.danis@trabea.co.id' authenticated successfully with active role 'Administrator'
+2026-11-13T09:56:47.164+07:00  INFO 5236 --- [trabea] [http-nio-8080-exec-10] com.xacc.trabea.Auth.AuthController      : [API REQUEST] GET /api/v1/auth/roles dipanggil
+2026-11-13T09:56:47.164+07:00  INFO 5236 --- [trabea] [http-nio-8080-exec-10] com.xacc.trabea.Role.RoleService         : [CACHE MISS - rolesCache] Mengambil daftar role dari database PostgreSQL...
+2026-11-13T09:57:08.038+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-8] c.x.t.A.u.AuthUserDetailsService         : Memuat UserDetails untuk username: aldi.danis@trabea.co.id dengan activeRole: Administrator
+2026-11-13T09:57:08.038+07:00 TRACE 5236 --- [trabea] [http-nio-8080-exec-8] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [aldi.danis@trabea.co.id]
+2026-11-13T09:57:08.048+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-8] c.xacc.trabea.Auth.jwt.JwtRequestFilter  : User 'aldi.danis@trabea.co.id' authenticated successfully with active role 'Administrator'
+2026-11-13T09:57:08.048+07:00  INFO 5236 --- [trabea] [http-nio-8080-exec-8] com.xacc.trabea.Auth.AuthController      : [API REQUEST] GET /api/v1/auth/roles dipanggil
+2026-11-13T09:57:36.818+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-1] c.x.t.A.u.AuthUserDetailsService         : Memuat UserDetails untuk username: aldi.danis@trabea.co.id dengan activeRole: Administrator
+2026-11-13T09:57:36.820+07:00 TRACE 5236 --- [trabea] [http-nio-8080-exec-1] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [aldi.danis@trabea.co.id]
+2026-11-13T09:57:36.835+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-1] c.xacc.trabea.Auth.jwt.JwtRequestFilter  : User 'aldi.danis@trabea.co.id' authenticated successfully with active role 'Administrator'
+2026-11-13T09:57:36.835+07:00  INFO 5236 --- [trabea] [http-nio-8080-exec-1] com.xacc.trabea.Auth.AuthController      : [API REQUEST] GET /api/v1/auth/roles dipanggil
+2026-11-13T09:57:36.835+07:00  INFO 5236 --- [trabea] [http-nio-8080-exec-1] com.xacc.trabea.Role.RoleService         : [CACHE MISS - rolesCache] Mengambil daftar role dari database PostgreSQL...
+2026-11-13T09:59:47.719+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-6] c.x.t.A.u.AuthUserDetailsService         : Memuat UserDetails untuk username: aldi.danis@trabea.co.id dengan activeRole: Administrator
+2026-11-13T09:59:47.719+07:00 TRACE 5236 --- [trabea] [http-nio-8080-exec-6] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [aldi.danis@trabea.co.id]
+2026-11-13T09:59:47.731+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-6] c.xacc.trabea.Auth.jwt.JwtRequestFilter  : User 'aldi.danis@trabea.co.id' authenticated successfully with active role 'Administrator'
+2026-11-13T09:59:47.732+07:00  INFO 5236 --- [trabea] [http-nio-8080-exec-6] com.xacc.trabea.Auth.AuthController      : [API REQUEST] GET /api/v1/auth/roles dipanggil
+2026-11-13T09:59:47.736+07:00  INFO 5236 --- [trabea] [http-nio-8080-exec-6] com.xacc.trabea.Role.RoleService         : [CACHE MISS - rolesCache] Mengambil daftar role dari database PostgreSQL...
+2026-11-13T09:59:59.095+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-4] c.x.t.A.u.AuthUserDetailsService         : Memuat UserDetails untuk username: aldi.danis@trabea.co.id dengan activeRole: Administrator
+2026-11-13T09:59:59.098+07:00 TRACE 5236 --- [trabea] [http-nio-8080-exec-4] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [aldi.danis@trabea.co.id]
+2026-11-13T09:59:59.099+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-4] c.xacc.trabea.Auth.jwt.JwtRequestFilter  : User 'aldi.danis@trabea.co.id' authenticated successfully with active role 'Administrator'
+2026-11-13T09:59:59.099+07:00  INFO 5236 --- [trabea] [http-nio-8080-exec-4] com.xacc.trabea.Auth.AuthController      : [API REQUEST] GET /api/v1/auth/roles dipanggil
+2026-11-13T10:00:05.344+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-2] c.x.t.A.u.AuthUserDetailsService         : Memuat UserDetails untuk username: aldi.danis@trabea.co.id dengan activeRole: Administrator
+2026-11-13T10:00:05.348+07:00 TRACE 5236 --- [trabea] [http-nio-8080-exec-2] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [aldi.danis@trabea.co.id]
+2026-11-13T10:00:05.348+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-2] c.xacc.trabea.Auth.jwt.JwtRequestFilter  : User 'aldi.danis@trabea.co.id' authenticated successfully with active role 'Administrator'
+2026-11-13T10:00:05.348+07:00  INFO 5236 --- [trabea] [http-nio-8080-exec-2] com.xacc.trabea.Auth.AuthController      : [API REQUEST] GET /api/v1/auth/roles dipanggil
+2026-11-13T10:01:06.651+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-5] c.x.t.A.u.AuthUserDetailsService         : Memuat UserDetails untuk username: aldi.danis@trabea.co.id dengan activeRole: Administrator
+2026-11-13T10:01:06.651+07:00 TRACE 5236 --- [trabea] [http-nio-8080-exec-5] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [aldi.danis@trabea.co.id]
+2026-11-13T10:01:06.651+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-5] c.xacc.trabea.Auth.jwt.JwtRequestFilter  : User 'aldi.danis@trabea.co.id' authenticated successfully with active role 'Administrator'
+2026-11-13T10:01:06.716+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-5] c.x.t.P.PartTimeEmployeeService          : Mengambil detail pekerja part-time ID: 1
+2026-11-13T10:01:06.716+07:00 TRACE 5236 --- [trabea] [http-nio-8080-exec-5] org.hibernate.orm.jdbc.bind              : binding parameter (1:INTEGER) <- [1]
+2026-11-13T10:01:54.925+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-9] c.x.t.A.u.AuthUserDetailsService         : Memuat UserDetails untuk username: aldi.danis@trabea.co.id dengan activeRole: Administrator
+2026-11-13T10:01:54.925+07:00 TRACE 5236 --- [trabea] [http-nio-8080-exec-9] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [aldi.danis@trabea.co.id]
+2026-11-13T10:01:54.932+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-9] c.xacc.trabea.Auth.jwt.JwtRequestFilter  : User 'aldi.danis@trabea.co.id' authenticated successfully with active role 'Administrator'
+2026-11-13T10:01:54.932+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-9] c.x.t.P.PartTimeEmployeeService          : Mengambil detail pekerja part-time ID: 1
+2026-11-13T10:01:54.932+07:00 TRACE 5236 --- [trabea] [http-nio-8080-exec-9] org.hibernate.orm.jdbc.bind              : binding parameter (1:INTEGER) <- [1]
+2026-11-13T10:02:12.417+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-10] c.x.t.A.u.AuthUserDetailsService         : Memuat UserDetails untuk username: aldi.danis@trabea.co.id dengan activeRole: Administrator
+2026-11-13T10:02:12.417+07:00 TRACE 5236 --- [trabea] [http-nio-8080-exec-10] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [aldi.danis@trabea.co.id]
+2026-11-13T10:02:12.417+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-10] c.xacc.trabea.Auth.jwt.JwtRequestFilter  : User 'aldi.danis@trabea.co.id' authenticated successfully with active role 'Administrator'
+2026-11-13T10:02:44.896+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-8] c.x.t.A.u.AuthUserDetailsService         : Memuat UserDetails untuk username: aldi.danis@trabea.co.id dengan activeRole: Administrator
+2026-11-13T10:02:44.898+07:00 TRACE 5236 --- [trabea] [http-nio-8080-exec-8] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [aldi.danis@trabea.co.id]
+2026-11-13T10:02:44.904+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-8] c.xacc.trabea.Auth.jwt.JwtRequestFilter  : User 'aldi.danis@trabea.co.id' authenticated successfully with active role 'Administrator'
+2026-11-13T10:02:44.906+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-8] c.x.t.P.PartTimeEmployeeService          : Mengambil detail pekerja part-time ID: 2
+2026-11-13T10:02:44.909+07:00 TRACE 5236 --- [trabea] [http-nio-8080-exec-8] org.hibernate.orm.jdbc.bind              : binding parameter (1:INTEGER) <- [2]
+2026-11-13T10:02:54.384+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-1] c.x.t.A.u.AuthUserDetailsService         : Memuat UserDetails untuk username: aldi.danis@trabea.co.id dengan activeRole: Administrator
+2026-11-13T10:02:54.384+07:00 TRACE 5236 --- [trabea] [http-nio-8080-exec-1] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [aldi.danis@trabea.co.id]
+2026-11-13T10:02:54.384+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-1] c.xacc.trabea.Auth.jwt.JwtRequestFilter  : User 'aldi.danis@trabea.co.id' authenticated successfully with active role 'Administrator'
+2026-11-13T10:02:54.384+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-1] c.x.t.P.PartTimeEmployeeService          : Mengambil detail pekerja part-time ID: 1
+2026-11-13T10:02:54.384+07:00 TRACE 5236 --- [trabea] [http-nio-8080-exec-1] org.hibernate.orm.jdbc.bind              : binding parameter (1:INTEGER) <- [1]
+2026-11-13T10:03:01.896+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-7] c.x.t.A.u.AuthUserDetailsService         : Memuat UserDetails untuk username: aldi.danis@trabea.co.id dengan activeRole: Administrator
+2026-11-13T10:03:01.899+07:00 TRACE 5236 --- [trabea] [http-nio-8080-exec-7] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [aldi.danis@trabea.co.id]
+2026-11-13T10:03:01.907+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-7] c.xacc.trabea.Auth.jwt.JwtRequestFilter  : User 'aldi.danis@trabea.co.id' authenticated successfully with active role 'Administrator'
+2026-11-13T10:03:12.640+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-6] c.x.t.A.u.AuthUserDetailsService         : Memuat UserDetails untuk username: aldi.danis@trabea.co.id dengan activeRole: Administrator
+2026-11-13T10:03:12.643+07:00 TRACE 5236 --- [trabea] [http-nio-8080-exec-6] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [aldi.danis@trabea.co.id]
+2026-11-13T10:03:12.646+07:00 DEBUG 5236 --- [trabea] [http-nio-8080-exec-6] c.xacc.trabea.Auth.jwt.JwtRequestFilter  : User 'aldi.danis@trabea.co.id' authenticated successfully with active role 'Administrator'
+2026-11-13T13:14:21.219+07:00  INFO 5236 --- [trabea] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-13T13:14:21.307+07:00  INFO 5236 --- [trabea] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-13T13:14:21.366+07:00  INFO 5236 --- [trabea] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-13T13:14:21.494+07:00  INFO 5236 --- [trabea] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-13T13:14:21.526+07:00  INFO 5236 --- [trabea] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

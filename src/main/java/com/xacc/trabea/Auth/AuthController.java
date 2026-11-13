@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Map;
 
+@Slf4j
 @RestController
 @RequestMapping("/api/v1/auth")
 @RequiredArgsConstructor
@@ -27,6 +29,7 @@ public class AuthController {
     @Tag(name = "AUTH")
     @GetMapping("/roles")
     public ResponseEntity<List<RoleResponseDto>> getAllRoles() {
+        log.info("[API REQUEST] GET /api/v1/auth/roles dipanggil");
         return ResponseEntity.ok(roleService.getAllRoles());
     }
 

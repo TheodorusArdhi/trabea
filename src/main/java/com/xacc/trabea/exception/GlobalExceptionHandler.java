@@ -2,6 +2,7 @@ package com.xacc.trabea.exception;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,6 +17,7 @@ import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+@Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -23,6 +25,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiError<String>> handleNotFound(
             ResourceNotFoundException e,
             HttpServletRequest request) {
+        log.warn("Resource tidak ditemukan pada [{}]: {}", request.getRequestURI(), e.getMessage());
         return buildError(
                 HttpStatus.NOT_FOUND,
                 e.getMessage(),
@@ -32,8 +35,8 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DuplicateResourceException.class)
     public ResponseEntity<ApiError<String>> handleDuplicate(
             DuplicateResourceException exception,
-            HttpServletRequest request
-    ) {
+            HttpServletRequest request) {
+        log.warn("Konflik data duplikat pada [{}]: {}", request.getRequestURI(), exception.getMessage());
         return buildError(
                 HttpStatus.CONFLICT,
                 exception.getMessage(),
@@ -44,8 +47,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiError<Map<String, String>>> handleValidationException(
             MethodArgumentNotValidException exception,
-            HttpServletRequest request
-    ) {
+            HttpServletRequest request) {
         Map<String, String> errors = new LinkedHashMap<>();
 
         exception.getBindingResult()
@@ -56,6 +58,10 @@ public class GlobalExceptionHandler {
                                 error.getDefaultMessage()
                         )
                 );
+
+        exception.getBindingResult().getFieldErrors()
+                .forEach(error -> errors.put(error.getField(), error.getDefaultMessage()));
+        log.warn("Validasi input gagal pada [{}]: {}", request.getRequestURI(), errors);
 
         return buildError(
                 HttpStatus.BAD_REQUEST,
@@ -74,10 +80,10 @@ public class GlobalExceptionHandler {
     })
     public ResponseEntity<ApiError<String>> handleBadRequest(
             Exception exception,
-            HttpServletRequest request
-    ) {
+            HttpServletRequest request) {
+        log.error("Bad request pada [{}]: {}", request.getRequestURI(), exception.getMessage(), exception);
         return buildError(
-                HttpStatus.BAD_REQUEST,
+        HttpStatus.BAD_REQUEST,
                 "Request tidak valid: " + exception.getMessage(),
                 request
         );
@@ -86,8 +92,8 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ApiError<String>> handleDataIntegrityViolation(
             DataIntegrityViolationException exception,
-            HttpServletRequest request
-    ) {
+            HttpServletRequest request) {
+        log.error("Data integrity violation pada [{}]: {}", request.getRequestURI(), exception.getMessage(), exception);
         return buildError(
                 HttpStatus.CONFLICT,
                 "Operasi gagal karena konflik constraint database",
@@ -99,8 +105,8 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiError<String>> handleUncaughtException(
             Exception exception,
-            HttpServletRequest request
-    ) {
+            HttpServletRequest request) {
+        log.error("Unhandled exception pada [{}]: {}", request.getRequestURI(), exception.getMessage(), exception);
         return buildError(
                 HttpStatus.INTERNAL_SERVER_ERROR, // Mengembalikan HTTP status 500
                 "Terjadi kesalahan internal pada server: " + exception.getMessage(),

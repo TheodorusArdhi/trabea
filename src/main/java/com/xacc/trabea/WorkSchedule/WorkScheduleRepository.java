@@ -1,5 +1,6 @@
 package com.xacc.trabea.WorkSchedule;
 
+import com.xacc.trabea.WorkShift.WorkShift;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -113,11 +114,12 @@ public interface WorkScheduleRepository extends JpaRepository<WorkSchedule, Inte
 
     //Cari ID master shift yang belum memiliki karyawan ter-approve sama sekali pada tanggal tersebut
     @Query("""
-            SELECT s.id FROM WorkShift s
+            SELECT s FROM WorkShift s
             WHERE s.id NOT IN (
                 SELECT ws.workShift.id FROM WorkSchedule ws
                 WHERE ws.workDate = :workDate AND ws.isApproved = true
             )
+            ORDER BY s.id ASC
             """)
-    List<Integer> findUncoveredShiftIdsByDate(@Param("workDate") LocalDate workDate);
+    List<WorkShift> findUncoveredShiftsByDate(@Param("workDate") LocalDate workDate);
 }

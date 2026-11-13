@@ -15,18 +15,23 @@ import com.xacc.trabea.WorkSchedule.dto.weeklySchedule.*;
 import com.xacc.trabea.WorkSchedule.dto.weeklySchedule.detail.WorkScheduleDetailResponseDto;
 import com.xacc.trabea.WorkShift.WorkShift;
 import com.xacc.trabea.WorkShift.WorkShiftRepository;
+import com.xacc.trabea.exception.ResourceNotFoundException;
 import lombok.*;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.*;
 import org.springframework.transaction.annotation.Transactional;
+import lombok.extern.slf4j.Slf4j;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAdjusters;
 import java.util.*;
+import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class WorkScheduleService {
@@ -37,6 +42,8 @@ public class WorkScheduleService {
     private final WorkScheduleMapper workScheduleMapper;
     private final UserRepository userRepository;
     private final EmployeeRepository employeeRepository;
+
+    private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm");
 
     @Transactional(readOnly = true)
     public WeeklyScheduleGridResponseDto getWeeklyScheduleGrid(Integer weekOffset) {
@@ -66,10 +73,11 @@ public class WorkScheduleService {
                 List<AssignedEmployeeDto> assignedEmployees = approvedSchedules.stream()
                         .filter(ws -> ws.getWorkDate().equals(currentDate)
                                 && ws.getWorkShift().getId().equals(shift.getId()))
-                        .map(ws -> new AssignedEmployeeDto(
-                                ws.getPartTimeEmployee().getId(),
-                                ws.getPartTimeEmployee().getFirstName() + " " + ws.getPartTimeEmployee().getLastName()
-                        ))
+                        .map(ws -> {
+                            Integer id = ws.getPartTimeEmployee().getId();
+                            String fullName = ws.getPartTimeEmployee().getFirstName() + " " + ws.getPartTimeEmployee().getLastName();
+                            return new AssignedEmployeeDto(id,fullName);
+                        })
                         .toList();
 
                 String timeRange = shift.getStartTime() + " - " + shift.getEndTime();
@@ -97,13 +105,90 @@ public class WorkScheduleService {
         );
     }
 
+    @Transactional(readOnly = true)
+    public WeeklyScheduleGridResponseNewDto getWeeklyScheduleGridNew(int weekOffset) {
+        // 1. Tentukan rentang tanggal Senin s/d Jumat berdasarkan weekOffset
+        LocalDate monday = LocalDate.now()
+                .plusWeeks(weekOffset)
+                .with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
+        LocalDate friday = monday.plusDays(4);
+
+        List<LocalDate> weekDates = List.of(
+                monday,
+                monday.plusDays(1),
+                monday.plusDays(2),
+                monday.plusDays(3),
+                friday
+        );
+
+        // 2. Tarik data master shift (Shift 1 - 4) dan jadwal yang sudah disetujui (isApproved = true)
+        List<WorkShift> allShifts = workShiftRepository.findAll();
+        List<WorkSchedule> approvedSchedules = workScheduleRepository.findApprovedSchedulesBetweenDates(monday, friday);
+
+        // 3. OPTIMASI STREAM API: Pre-Grouping Satu Kali di Awal -> Kompleksitas O(N)
+        Map<LocalDate, Map<Integer, List<WeeklyScheduleGridResponseNewDto.AssignedEmployeeDto>>> groupedScheduleMap = approvedSchedules.stream()
+                .collect(Collectors.groupingBy(
+                        WorkSchedule::getWorkDate,
+                        Collectors.groupingBy(
+                                ws -> ws.getWorkShift().getId(),
+                                Collectors.mapping(
+                                        ws -> new WeeklyScheduleGridResponseNewDto.AssignedEmployeeDto(
+                                                ws.getPartTimeEmployee().getId(),
+                                                ws.getPartTimeEmployee().getFirstName() + " " + ws.getPartTimeEmployee().getLastName()
+                                        ),
+                                        Collectors.toList()
+                                )
+                        )
+                ));
+
+        // 4. PENYUSUNAN MATRIKS (4 Shift x 5 Hari): Lookup Instan -> Kompleksitas O(1)
+        List<WeeklyScheduleGridResponseNewDto.ShiftRowDto> scheduleGrid = new ArrayList<>();
+
+        for (WorkShift shift : allShifts) {
+            Map<LocalDate, List<WeeklyScheduleGridResponseNewDto.AssignedEmployeeDto>> dailyAssignments = new LinkedHashMap<>();
+
+            for (LocalDate date : weekDates) {
+                Map<Integer, List<WeeklyScheduleGridResponseNewDto.AssignedEmployeeDto>> shiftMapForDate =
+                        groupedScheduleMap.getOrDefault(date, Collections.emptyMap());
+
+                // Mengembalikan List<AssignedEmployeeDto> (atau empty list [] jika tidak ada yang mengambil shift)
+                List<WeeklyScheduleGridResponseNewDto.AssignedEmployeeDto> assignedEmployees =
+                        shiftMapForDate.getOrDefault(shift.getId(), Collections.emptyList());
+
+                dailyAssignments.put(date, assignedEmployees);
+            }
+
+            String timeRange = shift.getStartTime().format(TIME_FORMATTER) + " - " + shift.getEndTime().format(TIME_FORMATTER);
+
+            scheduleGrid.add(new WeeklyScheduleGridResponseNewDto.ShiftRowDto(
+                    shift.getId(),
+                    shift.getShiftName(),
+                    timeRange,
+                    dailyAssignments
+            ));
+        }
+
+        log.debug("Berhasil menyusun matriks jadwal dengan AssignedEmployeeDto untuk periode {} s/d {}", monday, friday);
+
+        return new WeeklyScheduleGridResponseNewDto(
+                weekOffset,
+                monday,
+                friday,
+                scheduleGrid
+        );
+    }
+
     @Transactional
     public WorkScheduleResponseDto createWorkSchedule(Integer employeeId, WorkScheduleCreateRequestDto requestDto) {
+        log.debug("Pengajuan shift baru oleh employeeId: {} untuk tanggal: {}, shiftId: {}",
+                employeeId, requestDto.workDate(), requestDto.workShiftId());
+
         LocalDate workDate = requestDto.workDate();
 
         // 1. Validasi Hari Kerja (Hanya Senin - Jumat)
         DayOfWeek dayOfWeek = workDate.getDayOfWeek();
         if (dayOfWeek == DayOfWeek.SATURDAY || dayOfWeek == DayOfWeek.SUNDAY) {
+            log.warn("Pengajuan jadwal ditolak untuk employeeId {}: Pengajuan jadwal hanya diizinkan untuk hari kerja", employeeId);
             throw new RuntimeException("Pengajuan jadwal hanya diizinkan untuk hari kerja (Senin - Jumat)");
         }
 
@@ -120,6 +205,7 @@ public class WorkScheduleService {
         // 3. Validasi Batas Maksimal Mingguan (Maks 5 Shift / 20 Jam)
         long totalWeeklyShifts = workScheduleRepository.countSchedulesByEmployeeAndDateRange(employeeId, nextMonday, nextFriday);
         if (totalWeeklyShifts >= 5) {
+            log.warn("Pengajuan jadwal ditolak untuk employeeId {}: batas maksimal 5 shift tercapai", employeeId);
             throw new RuntimeException("Batas maksimal kerja 20 jam (5 shift) per minggu telah tercapai");
         }
 
@@ -156,6 +242,8 @@ public class WorkScheduleService {
         workSchedule.setManager(null);
 
         WorkSchedule savedSchedule = workScheduleRepository.save(workSchedule);
+        log.info("Jadwal kerja baru diajukan: scheduleId={}, employeeId={}, tanggal={}, shiftId={}",
+                savedSchedule.getId(), employeeId, workDate, shift.getId());
 
         return workScheduleMapper.toDto(savedSchedule);
     }
@@ -198,25 +286,33 @@ public class WorkScheduleService {
 
     @Transactional
     public WorkScheduleResponseDto approveOrRejectWorkSchedule(Integer id, WorkScheduleApprovalRequestDto requestDto) {
+        log.debug("Memproses approval jadwal ID: {} dengan status: {}", id, requestDto.isApproved());
+
         // 1. Fetch data WorkSchedule berdasarkan ID
         WorkSchedule workSchedule = workScheduleRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Jadwal kerja dengan ID " + id + " tidak ditemukan"));
+                .orElseThrow(() -> {
+                    log.warn("Approval gagal: Jadwal kerja dengan ID {} tidak ditemukan", id);
+                    return new ResourceNotFoundException("Jadwal kerja dengan ID " + id + " tidak ditemukan");
+                });
 
-        // 2. Fetch data Manager berdasarkan managerId
+        // 2. Fetch data Manager yang sedang login dari SecurityContext
         String currentWorkEmail = SecurityContextHolder.getContext().getAuthentication().getName();
-
         User user = userRepository.findById(currentWorkEmail)
-                .orElseThrow(() -> new RuntimeException("user tidak ditemukan"));
-
-//        Employee manager = employeeRepository.findById(requestDto.managerId())
-//                .orElseThrow(() -> new RuntimeException("Manager dengan ID " + requestDto.managerId() + " tidak ditemukan"));
+                .orElseThrow(() -> {
+                    log.warn("Approval gagal: Akun user '{}' tidak ditemukan", currentWorkEmail);
+                    return new ResourceNotFoundException("User dengan email " + currentWorkEmail + " tidak ditemukan");
+                });
 
         Employee manager = employeeRepository.findByUser(user)
-                .orElseThrow(() -> new RuntimeException("manager tidak ditemukan"));
+                .orElseThrow(() -> {
+                    log.warn("Approval gagal: Profil manager untuk user '{}' tidak ditemukan", currentWorkEmail);
+                    return new ResourceNotFoundException("Profil manager tidak ditemukan");
+                });
 
-        // validasi schedule sudah diproses atau belum
-        if(workSchedule.getIsApproved() != null){
-            throw new RuntimeException("Jadwal kerja dengan ID " + id + " sudah diproses manager");
+        // Validasi apakah schedule sudah pernah diproses sebelumnya
+        if (workSchedule.getIsApproved() != null) {
+            log.warn("Approval ditolak: Jadwal kerja ID {} sudah diproses sebelumnya", id);
+            throw new IllegalArgumentException("Jadwal kerja dengan ID " + id + " sudah diproses manager");
         }
 
         // 3. Validasi Aturan Pemerataan Shift (Hanya berlaku saat Manager memilih Approve / true)
@@ -224,22 +320,28 @@ public class WorkScheduleService {
             LocalDate workDate = workSchedule.getWorkDate();
             Integer targetShiftId = workSchedule.getWorkShift().getId();
 
-            // Hitung berapa karyawan yang sudah ter-approve pada target shift & tanggal ini
+            // Kueri 1: Hitung berapa karyawan yang sudah ter-approve pada target shift & tanggal ini[cite: 2]
             long approvedCountInTargetShift = workScheduleRepository
                     .countByWorkDateAndWorkShiftIdAndIsApprovedTrue(workDate, targetShiftId);
 
             // Jika target shift sudah diisi minimal 1 orang, pastikan seluruh shift lain pada hari itu sudah terisi
             if (approvedCountInTargetShift >= 1) {
-                List<Integer> uncoveredShiftIds = workScheduleRepository.findUncoveredShiftIdsByDate(workDate);
+                // Kueri 2: Langsung tarik entitas WorkShift yang kosong (tanpa perlu Kueri 3 findById)[cite: 2]
+                List<WorkShift> uncoveredShifts = workScheduleRepository.findUncoveredShiftsByDate(workDate);
 
-                if (!uncoveredShiftIds.isEmpty()) {
-                    // Ambil detail shift yang masih kosong untuk pesan kesalahan yang informatif
-                    WorkShift emptyShift = workShiftRepository.findById(uncoveredShiftIds.get(0)).orElse(null);
-                    String emptyShiftName = (emptyShift != null) ? "Shift ID " + emptyShift.getId().toString() : "Shift ID " + uncoveredShiftIds.get(0);
+                if (!uncoveredShifts.isEmpty()) {
+                    WorkShift emptyShift = uncoveredShifts.get(0);
+                    String emptyShiftInfo = "Shift " + emptyShift.getId()
+                            + " (" + emptyShift.getStartTime().format(TIME_FORMATTER)
+                            + " - " + emptyShift.getEndTime().format(TIME_FORMATTER) + ")";
 
-                    throw new RuntimeException("Persetujuan ditolak: Shift ID " + workSchedule.getWorkShift().getId()
-                            + " pada tanggal " + workDate + " belum dapat ditambahkan karyawan ke-2 karena "
-                            + emptyShiftName + " masih kosong pada hari tersebut.");
+                    log.warn("Approval jadwal ID {} ditolak: {} pada tanggal {} masih kosong", id, emptyShiftInfo, workDate);
+
+                    throw new IllegalArgumentException(
+                            "Persetujuan ditolak: Shift " + targetShiftId
+                                    + " pada tanggal " + workDate + " belum dapat ditambahkan karyawan ke-2 karena "
+                                    + emptyShiftInfo + " masih kosong pada hari tersebut."
+                    );
                 }
             }
         }
@@ -250,6 +352,9 @@ public class WorkScheduleService {
 
         // 5. Simpan perubahan ke database (Soft-flagging: data ditolak tetap tersimpan dengan isApproved = false)
         WorkSchedule updatedSchedule = workScheduleRepository.save(workSchedule);
+        String statusLabel = Boolean.TRUE.equals(requestDto.isApproved()) ? "APPROVED" : "REJECTED";
+        log.info("Jadwal kerja ID {} telah di-{} oleh manager '{}' (ID: {})",
+                id, statusLabel, currentWorkEmail, manager.getId());
 
         // 6. Kembalikan DTO balikan
         return workScheduleMapper.toDto(updatedSchedule);

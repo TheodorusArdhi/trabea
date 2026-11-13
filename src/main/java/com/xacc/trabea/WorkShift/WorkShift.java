@@ -28,4 +28,11 @@ public class WorkShift {
     // Relasi OneToMany ke WorkSchedule
     @OneToMany(mappedBy = "workShift", cascade = CascadeType.ALL)
     private List<WorkSchedule> workSchedules = new ArrayList<>();
+
+    public String getidToString() {
+        return String.valueOf(id);
+    }
+
+    public String getShiftName() { return String.valueOf(id);
+    }
 }

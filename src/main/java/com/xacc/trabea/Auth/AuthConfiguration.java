@@ -1,6 +1,5 @@
 package com.xacc.trabea.Auth;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.xacc.trabea.Auth.jwt.JwtRequestFilter;
 import com.xacc.trabea.Auth.userDetails.AuthUserDetailsService;
 import com.xacc.trabea.exception.AuthenticationHandler.AuthAccessDeniedHandler;
@@ -61,6 +60,8 @@ public class AuthConfiguration {
                         .requestMatchers(HttpMethod.GET,"/api/v1/work-schedule/employee/*").hasRole("MANAGER")
                         .requestMatchers(HttpMethod.GET,"/api/v1/work-schedule/pending-approval").hasRole("MANAGER")
                         .requestMatchers(HttpMethod.PATCH,"/api/v1/work-schedule/*/approval").hasRole("MANAGER")
+
+                        .requestMatchers(HttpMethod.GET,"/api/v2/work-schedule").hasAnyRole("PARTTIMER","MANAGER")
                         .anyRequest().authenticated()
                 )
 //                .httpBasic(Customizer.withDefaults())
@@ -72,7 +73,6 @@ public class AuthConfiguration {
                         .authenticationEntryPoint(authEntryPointHandler)
                         .accessDeniedHandler(authAccessDeniedHandler))
                 .cors(corsConfigurer -> corsConfigurer.configurationSource(corsConfigurationSource()));
-        ;
         return http.build();
     }
 
